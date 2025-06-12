@@ -44,4 +44,4 @@ It takes the following parameters:
 
 A list that contains the derivatives of the Wilson coefficients with respect to $t$.
 
-[⬅️ Previous: Home](home.md) | [➡️ Next: Evolution Function](Evolution-Function.md)
+[⬅️ Previous: Home](home) | [➡️ Next: Evolution Function](Evolution-Function)

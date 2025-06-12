@@ -6,18 +6,18 @@ This wiki is designed to help you get started with the bnv-running project.
 This project numerically solves the coupled differential equations for Wilson coefficients and gauge/Yukawa couplings in the context of effective field theory (EFT) scenarios. It uses Python and `scipy`'s ODE solver to evolve parameters across energy scales.
 
 ## 📚 Content
-- ### [Home](Home.md)
-   - #### [Getting Started](Home.md#getting-started)
-   - #### [Project Structure](Home.md#project-structure)
-   - #### [Documentation](Home.md#documentation)
-      - [How to Define New Couplings at different Energy Scales?](Home.md#how-to-define-new-couplings-at-different-energy-scales)
-      - [How to define the initial values?](Home.md#how-to-define-the-initial-values)
-      - [Gamma Matrix Function](Home.md#gamma-matrix-function)
-- ### [Differential Equations](Differential-Equations.md)
-   - [`couplings_de()`](Differential-Equations.md#couplings_de)
-   - [`wc_de()`](Differential-Equations.md#wc_de)
-- ### [Evolution Function](Evolution-Function.md)
-   - [`evolve()`](Evolution-Function.md#evolve)
+- ### [Home](Home)
+   - #### [Getting Started](Home#getting-started)
+   - #### [Project Structure](Home#project-structure)
+   - #### [Documentation](Home#documentation)
+      - [How to Define New Couplings at different Energy Scales?](Home#how-to-define-new-couplings-at-different-energy-scales)
+      - [How to define the initial values?](Home#how-to-define-the-initial-values)
+      - [Gamma Matrix Function](Home#gamma-matrix-function)
+- ### [Differential Equations](Differential-Equations)
+   - [`couplings_de()`](Differential-Equations#couplings_de)
+   - [`wc_de()`](Differential-Equations#wc_de)
+- ### [Evolution Function](Evolution-Function)
+   - [`evolve()`](Evolution-Function#evolve)
 
 
 ## 🚀 Getting Started
@@ -54,7 +54,7 @@ _A working example is provided in the Jupyter notebook `n-n_bar-oscillation/wc_e
 
 The `bnv_running/differential_equations.py` file contains the of the Differential Equations (DEs) that govern the evolution of the parameters. You can modify these equations to suit your specific EFT scenario.
 
-The [`evolve()`](Evolution-Function.md#evolve) function in `bnv_running/bnv_running.py` is the main entry point for running the numerical evolution of Wilson coefficients and couplings. It evolves the couplings and Wilson coefficients from a starting energy scale to a final energy scale `E_END`. 
+The [`evolve()`](Evolution-Function#evolve) function in `bnv_running/bnv_running.py` is the main entry point for running the numerical evolution of Wilson coefficients and couplings. It evolves the couplings and Wilson coefficients from a starting energy scale to a final energy scale `E_END`. 
 
 ## How to Define New Couplings at different Energy Scales?
 
@@ -77,7 +77,7 @@ There can be new physics introduced in the couplings at different energy scales 
 
 The first element of the `E_TRANS` list is the starting energy scale. The energy scale upto which the evolution is performed is defined by `E_END`. 
 
-The initial values of the couplings and Wilson coefficients at the start of the evolution are to be passed on to the [`evolve()`](Evolution-Function.md#evolve) function. Along with these, whenever a new physics term is introduced, the corresponding initial value of the coupling needs to be introduced. 
+The initial values of the couplings and Wilson coefficients at the start of the evolution are to be passed on to the [`evolve()`](Evolution-Function#evolve) function. Along with these, whenever a new physics term is introduced, the corresponding initial value of the coupling needs to be introduced. 
 
 For example:
 ```python
@@ -168,20 +168,20 @@ gamma_matrix_fn(t, yu, yd, g1, g2, g3, NJKL, **kwargs)
 
 This function takes as an input the current energy in log scale `t`, the Yukawa couplings `yu` and `yd`, the gauge couplings `g1`, `g2`, and `g3`, and the NJKL values. It returns the gamma matrix for the Wilson coefficients at that energy scale. 
 
-Users can modify this function to define their own gamma matrix, and any additional parameters required by the gamma matrix function can be passed through the `wc_de_kwargs` dictionary in the [`evolve()`](Evolution-Function.md#evolve)` function.
+Users can modify this function to define their own gamma matrix, and any additional parameters required by the gamma matrix function can be passed through the `wc_de_kwargs` dictionary in the [`evolve()`](Evolution-Function#evolve)` function.
 
-Once everything is set up, you can pass these parameters to the [`evolve()`](Evolution-Function.md#evolve) function in `bnv_running/bnv_running.py`.
+Once everything is set up, you can pass these parameters to the [`evolve()`](Evolution-Function#evolve) function in `bnv_running/bnv_running.py`.
 
 ```python
 t_solutions, y_solutions, sol_info = evolve(E_transitions, NJKL_val, initial_couplings, initial_wc, E_END, gamma_matrix_fn)
 
 ```
 
-The structure of the output is defined in [`evolve()`](Evolution-Function.md#evolve).
+The structure of the output is defined in [`evolve()`](Evolution-Function#evolve).
 
 
 
 ➡️ Next: 
-- [Differential Equations](Differential-Equations.md)
-- [Evolution Function](Evolution-Function.md)
+- [Differential Equations](Differential-Equations)
+- [Evolution Function](Evolution-Function)
 
