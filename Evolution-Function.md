@@ -1,5 +1,5 @@
 # Evolution Function
-This section explains the functions mentioned in the `bnv_running/bnv_running.py` file, which is the main driver for the numerical evolution of Wilson coefficients and gauge/Yukawa couplings. It uses the `scipy` library's RK45 ODE solver to simultaneously solve the two sets of differential equations [`couplings_de()`](de.md#couplings_de) and [`wc_de()`](de.md#wc_de) defined in the `bnv_running/differential_equations.py` file.
+This section explains the functions mentioned in the `bnv_running/bnv_running.py` file, which is the main driver for the numerical evolution of Wilson coefficients and gauge/Yukawa couplings. It uses the `scipy` library's RK45 ODE solver to simultaneously solve the two sets of differential equations [`couplings_de()`](Differential-Equations.md#couplings_de) and [`wc_de()`](Differential-Equations.md#wc_de) defined in the `bnv_running/differential_equations.py` file.
 
 A state vector is defined as a concatenation of all the Yukawa couplings, gauge couplings, and Wilson coefficients.
 
@@ -7,7 +7,7 @@ The `seperate_states()` function is used to separate the state vector into its c
 
 The `combined_odes()` is a wrapper function that combines the two sets of differential equations, the gauge/Yukawa couplings and the Wilson coefficients, into a single function that can be passed to the ODE solver. It takes the state vector and all the other parameters of `couplings_de()` and `wc_de()` as arguments, uses `seperate_states()` to extract couplings and wilson coefficients, and then pass them on to the respective differential equations.
 
-The [`evolve()`](evolution.md#evolve) function evolves the Wilson coefficients and couplings over a specified energy range, starting from given initial conditions. This function is the main entry point for running the numerical evolution.
+The [`evolve()`](Evolution-Function.md#evolve) function evolves the Wilson coefficients and couplings over a specified energy range, starting from given initial conditions. This function is the main entry point for running the numerical evolution.
 
 ## `evolve()`
 Check [Documentation](Home.md#documentation) to better understand the parameters of this function.
@@ -39,5 +39,5 @@ A list corresponding to each region of the energy scale, containing an array of 
 
 
 ⬅️ Previous:
-- [Differential Equations](de.md) 
+- [Differential Equations](Differential-Equations.md) 
 - [Home](home.md)

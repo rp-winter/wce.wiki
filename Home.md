@@ -13,11 +13,11 @@ This project numerically solves the coupled differential equations for Wilson co
       - [How to Define New Couplings at different Energy Scales?](Home.md#how-to-define-new-couplings-at-different-energy-scales)
       - [How to define the initial values?](Home.md#how-to-define-the-initial-values)
       - [Gamma Matrix Function](Home.md#gamma-matrix-function)
-- ### [Differential Equations](de.md)
-   - [`couplings_de()`](de.md#couplings_de)
-   - [`wc_de()`](de.md#wc_de)
-- ### [Evolution Function](evolution.md)
-   - [`evolve()`](evolution.md#evolve)
+- ### [Differential Equations](Differential-Equations.md)
+   - [`couplings_de()`](Differential-Equations.md#couplings_de)
+   - [`wc_de()`](Differential-Equations.md#wc_de)
+- ### [Evolution Function](Evolution-Function.md)
+   - [`evolve()`](Evolution-Function.md#evolve)
 
 
 ## 🚀 Getting Started
@@ -54,7 +54,7 @@ _A working example is provided in the Jupyter notebook `n-n_bar-oscillation/wc_e
 
 The `bnv_running/differential_equations.py` file contains the of the Differential Equations (DEs) that govern the evolution of the parameters. You can modify these equations to suit your specific EFT scenario.
 
-The [`evolve()`](evolution.md#evolve) function in `bnv_running/bnv_running.py` is the main entry point for running the numerical evolution of Wilson coefficients and couplings. It evolves the couplings and Wilson coefficients from a starting energy scale to a final energy scale `E_END`. 
+The [`evolve()`](Evolution-Function.md#evolve) function in `bnv_running/bnv_running.py` is the main entry point for running the numerical evolution of Wilson coefficients and couplings. It evolves the couplings and Wilson coefficients from a starting energy scale to a final energy scale `E_END`. 
 
 ## How to Define New Couplings at different Energy Scales?
 
@@ -77,7 +77,7 @@ There can be new physics introduced in the couplings at different energy scales 
 
 The first element of the `E_TRANS` list is the starting energy scale. The energy scale upto which the evolution is performed is defined by `E_END`. 
 
-The initial values of the couplings and Wilson coefficients at the start of the evolution are to be passed on to the [`evolve()`](evolution.md#evolve) function. Along with these, whenever a new physics term is introduced, the corresponding initial value of the coupling needs to be introduced. 
+The initial values of the couplings and Wilson coefficients at the start of the evolution are to be passed on to the [`evolve()`](Evolution-Function.md#evolve) function. Along with these, whenever a new physics term is introduced, the corresponding initial value of the coupling needs to be introduced. 
 
 For example:
 ```python
@@ -168,20 +168,20 @@ gamma_matrix_fn(t, yu, yd, g1, g2, g3, NJKL, **kwargs)
 
 This function takes as an input the current energy in log scale `t`, the Yukawa couplings `yu` and `yd`, the gauge couplings `g1`, `g2`, and `g3`, and the NJKL values. It returns the gamma matrix for the Wilson coefficients at that energy scale. 
 
-Users can modify this function to define their own gamma matrix, and any additional parameters required by the gamma matrix function can be passed through the `wc_de_kwargs` dictionary in the [`evolve()`](evolution.md#evolve)` function.
+Users can modify this function to define their own gamma matrix, and any additional parameters required by the gamma matrix function can be passed through the `wc_de_kwargs` dictionary in the [`evolve()`](Evolution-Function.md#evolve)` function.
 
-Once everything is set up, you can pass these parameters to the [`evolve()`](evolution.md#evolve) function in `bnv_running/bnv_running.py`.
+Once everything is set up, you can pass these parameters to the [`evolve()`](Evolution-Function.md#evolve) function in `bnv_running/bnv_running.py`.
 
 ```python
 t_solutions, y_solutions, sol_info = evolve(E_transitions, NJKL_val, initial_couplings, initial_wc, E_END, gamma_matrix_fn)
 
 ```
 
-The structure of the output is defined in [`evolve()`](evolution.md#evolve).
+The structure of the output is defined in [`evolve()`](Evolution-Function.md#evolve).
 
 
 
 ➡️ Next: 
-- [Differential Equations](de.md)
-- [Evolution Function](evolution.md)
+- [Differential Equations](Differential-Equations.md)
+- [Evolution Function](Evolution-Function.md)
 
